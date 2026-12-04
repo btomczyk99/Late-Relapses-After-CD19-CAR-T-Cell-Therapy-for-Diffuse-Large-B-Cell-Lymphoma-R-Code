@@ -360,6 +360,13 @@ os_product_plot<-ggsurvplot(
 )
 os_product_plot
 
+#Reverse KM for median follow up.
+rev_os_km<-survfit(Surv(inctsurv_transform,1-dead_transform)~1,data=df_cart_f)
+print(rev_os_km)
+
+#Range of follow-up time for those who were alive at censoring
+range(df_cart_f$inctsurv_transform[df_cart_f$dead_transform == 0], na.rm=TRUE)
+
 #~~~~~~ Cumulative Incidence Curves by Product ~~~~~~
 ci_rel<-tidycmprsk::cuminc(Surv(intpfs_transform, as.factor(rel_transform))~product, data=df_cart_f)
 print(ci_rel)
